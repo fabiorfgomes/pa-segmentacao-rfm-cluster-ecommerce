@@ -3,7 +3,7 @@
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-K--Means-F7931E?logo=scikitlearn&logoColor=white)
 ![Google Colab](https://img.shields.io/badge/Google%20Colab-notebooks-F9AB00?logo=googlecolab&logoColor=white)
-![Status](https://img.shields.io/badge/status-Sprint%203%20conclu%C3%ADda-2E7D5B)
+![Status](https://img.shields.io/badge/status-projeto%20conclu%C3%ADdo-2E7D5B)
 
 Projeto Aplicado da pós-graduação em **Ciência de Dados com IA** (XP Educação).
 
@@ -19,6 +19,7 @@ O projeto segmenta a base de clientes de um e-commerce de moda feminina (LLVE) p
 - [Estrutura do repositório](#estrutura-do-repositório)
 - [Principais resultados](#principais-resultados)
 - [Como reproduzir](#como-reproduzir)
+- [Medição do impacto (H3)](#medição-do-impacto-h3)
 - [Privacidade e LGPD](#privacidade-e-lgpd)
 - [Versionamento](#versionamento)
 
@@ -65,7 +66,7 @@ flowchart LR
 │   │   ├── PA_Sprint2_Olist.ipynb      # R06–R11 · versão final
 │   │   └── versoes/
 │   └── sprint-3/
-│       ├── PA_Sprint3_LLVE.ipynb       # R12–R16 · versão final
+│       ├── PA_Sprint3_LLVE.ipynb       # R12–R16 · versão final (v7)
 │       └── versoes/
 ├── docs/figuras/                       # figuras usadas neste README
 ├── CHANGELOG.md                        # descrição de cada versão
@@ -102,6 +103,18 @@ Silhueta de 0,368, Davies-Bouldin de 0,785 e ARI mínimo de 0,979 entre 10 semen
 - **H1 não suportada:** o ticket da 1ª compra, sozinho, não prevê recompra. O efeito aparece mascarado pela região, por causa do frete.
 - **Validação:** o playbook foi aprovado pela Gestora de Marketing para teste a partir do próximo lançamento de coleção.
 
+### Públicos para o Meta Ads
+O notebook final gera 9 públicos (e-mail e telefone em hash SHA-256, no formato do Meta Ads): um por segmento, os Recompradores (Campeões + Recorrentes, para a mídia paga) e a lista de todas as compradoras (exclusão e Lookalike).
+
+**Ajuste de 27/11/2026 (v7):** dois públicos passaram a incluir a coluna `value`, com o valor total pago por cliente. Com ela, o Meta cria um **público semelhante por valor**, que dá mais peso às clientes que mais gastaram.
+
+| Arquivo | Clientes | Uso |
+|---|---|---|
+| `LLVE_8_Todas_compradoras_com_valor_Meta.csv` | 1.321 | **Semente recomendada** para o público semelhante por valor |
+| `LLVE_9_Recompradores_com_valor_Meta.csv` | 269 | Comparação com a semente principal |
+
+Para usar no Gerenciador de Anúncios: **Públicos → Criar público → Lista de clientes → opção "inclui o valor do cliente"**. Mapeie a coluna `value` como valor do cliente e crie o público semelhante (1%, Brasil) a partir dele. A semente com todas as compradoras é a recomendada porque é cinco vezes maior e, com a coluna de valor, continua ponderada pelas clientes de maior gasto.
+
 ![Segmentos da LLVE e comparação com a Olist](docs/figuras/llve_segmentos_vs_olist.png)
 ![Hipóteses H1 e H4](docs/figuras/llve_hipoteses_h1_h4.png)
 
@@ -117,6 +130,17 @@ Silhueta de 0,368, Davies-Bouldin de 0,785 e ARI mínimo de 0,979 entre 10 semen
    Cada notebook confere, na primeira célula, se os arquivos de entrada existem.
 4. **Base LLVE:** é privada e não está no repositório. Os notebooks da LLVE exigem a chave `LLVE_SALT` nos *Secrets* do Colab e a pasta restrita `DADOS LLVE`.
 
+## Medição do impacto (H3)
+A hipótese de que a comunicação diferenciada por segmento aumenta a recompra (H3) depende da execução das campanhas e será medida depois do projeto:
+
+| Item | Definição |
+|---|---|
+| Marco zero (D0) | Lançamento da coleção de dezembro/2026, quando o playbook entra em uso |
+| Indicador | Taxa de recompra em 90 dias por segmento = clientes com ao menos 1 pedido entre D0 e D0 + 90 ÷ clientes do segmento em D0 |
+| Linha de base | Mesma taxa no mesmo período do ano anterior (dez/2025 a mar/2026) |
+| Leituras | Parcial em D0 + 45 dias (por volta de jan/2027); final em D0 + 90 dias (por volta de mar/2027) |
+| Critério de sucesso | Taxa dos segmentos trabalhados pelo menos 20% acima da linha de base |
+
 ## Privacidade e LGPD
 - A base da LLVE é **pseudonimizada** na Sprint 1: cada cliente vira um hash SHA-256 do e-mail com uma chave secreta, guardada fora do código.
 - **Nenhum dado pessoal** aparece nos notebooks ou neste repositório. As saídas publicadas contêm apenas números agregados.
@@ -125,5 +149,4 @@ Silhueta de 0,368, Davies-Bouldin de 0,785 e ARI mínimo de 0,979 entre 10 semen
 
 ## Versionamento
 - As mensagens de commit seguem o padrão [Conventional Commits](https://www.conventionalcommits.org/pt-br/) (`feat`, `fix`, `refactor`, `docs`, `chore`).
-- Cada sprint concluída tem uma tag: `sprint-1`, `sprint-2` e `sprint-3`.
 - O [CHANGELOG](CHANGELOG.md) descreve o que mudou em cada versão de cada notebook.

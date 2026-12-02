@@ -1,9 +1,22 @@
 # Changelog
 
-As mudanças relevantes do projeto estão registradas neste arquivo, no formato [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Cada sprint corresponde a uma versão do projeto e tem uma tag no Git (`sprint-1`, `sprint-2` e `sprint-3`). Dentro de cada sprint, as versões dos notebooks (v1, v2, ...) registram a evolução requisito a requisito. As versões intermediárias ficam em `notebooks/sprint-N/versoes/`.
+As mudanças relevantes do projeto estão registradas neste arquivo, no formato [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Cada sprint corresponde a uma versão do projeto. Dentro de cada sprint, as versões dos notebooks (v1, v2, ...) registram a evolução requisito a requisito. As versões intermediárias ficam em `notebooks/sprint-N/versoes/`.
 
 ## [Não lançado]
-- Etapa final (até 07/12/2026): Considerações Finais, Canvas consolidado e pitch.
+- Medição da H3 (taxa de recompra em 90 dias por segmento) a partir do lançamento de coleção de dezembro/2026, com leitura final por volta de março/2027.
+
+## [final] — 2026-12-02 · Encerramento do projeto
+### Alterado
+- README atualizado para a versão final: status do projeto, públicos com valor da cliente e plano de medição do impacto (H3).
+
+## [sprint-3 · v7] — 2026-11-27 · Públicos com valor da cliente
+Notebook final: `notebooks/sprint-3/PA_Sprint3_LLVE.ipynb` (a v6 foi para `versoes/`)
+
+### Adicionado
+- **v7** · Célula 15.0: dois públicos com a coluna `value`, o valor total pago pela cliente, sem hash (T22):
+  - `LLVE_8_Todas_compradoras_com_valor_Meta` (1.321 clientes): semente recomendada para o público semelhante por valor (T23);
+  - `LLVE_9_Recompradores_com_valor_Meta` (269 clientes): para comparação.
+- Motivo: no primeiro uso dos públicos no Meta Ads, identificou-se que a lista de clientes aceita o valor de cada cliente, o que permite um público semelhante ponderado pelas clientes de maior gasto. A primeira exportação (T18) tinha só os identificadores.
 
 ## [sprint-3] — 2026-11-19 · Aplicação na base real da LLVE (R12–R16)
 Notebook final: `notebooks/sprint-3/PA_Sprint3_LLVE.ipynb`
@@ -28,7 +41,7 @@ Notebook final: `notebooks/sprint-3/PA_Sprint3_LLVE.ipynb`
   - Playbook por segmento.
   - Alocação da verba de remarketing proporcional à receita, com os Inativos limitados a 5% (T14) e peso maior ao Ceará (T15).
   - Exportação de 7 públicos com e-mail e telefone em hash SHA-256, no formato do Meta Ads (T18–T19).
-- **v6 (final)** · R16:
+- **v6** · R16:
   - Ajustes da validação com a Gestora de Marketing: e-mail marketing reforçado no segmento Alto Valor · Compra Única e público único Recompradores no Meta Ads.
   - Lista operacional para e-mail e WhatsApp, gerada só na pasta restrita (T21).
   - Síntese da ata de validação.
